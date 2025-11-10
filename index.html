@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmo de Berkeley</title>
+    <style>
+        :root {
+            --cor-primaria: #007bff;
+            --cor-secundaria: #6c757d;
+            --cor-sucesso: #28a745;
+            --cor-perigo: #dc3545;
+            --cor-fundo: #f4f7f6;
+            --cor-painel: #ffffff;
+            --cor-texto: #333;
+            --cor-terminal-bg: #2b303b;
+            --cor-terminal-texto: #c0c5ce;
+            --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --borda-radius: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        h1, h2 {
+            color: var(--cor-primaria);
+            border-bottom: 2px solid var(--cor-fundo);
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        h1 {
+            grid-column: 1 / -1; 
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .panel {
+            background-color: var(--cor-painel);
+            border-radius: var(--borda-radius);
+            box-shadow: var(--sombra);
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        .process-card {
+            background-color: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--borda-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .process-card h3 {
+            margin-top: 0;
+            color: var(--cor-secundaria);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input[type="time"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 1.1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-random {
+            background-color: #f0f0f0;
+            color: var(--cor-secundaria);
+            border: 1px solid #ccc;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+        }
+        .btn-random:hover {
+            background-color: #e0e0e0;
+        }
+
+        .btn-primary {
+            background-color: var(--cor-primaria);
+            color: white;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-danger {
+            background-color: var(--cor-perigo);
+            color: white;
+            width: 100%;
+        }
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+
+        #server-log {
+            background-color: var(--cor-terminal-bg);
+            color: var(--cor-terminal-texto);
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            padding: 25px;
+            border-radius: var(--borda-radius);
+            height: 95%;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        #server-log h2 {
+            color: #6699cc; 
+            border-bottom-color: #444;
+        }
+
+        #results-display p {
+            margin: 8px 0;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 8px;
+        }
+        #results-display p:last-child {
+            border-bottom: none;
+        }
+
+        #results-display .highlight-avg {
+            color: #f0c674; 
+            font-weight: bold;
+        }
+        
+        #results-display .highlight-adjust {
+            color: #b5bd68; 
+        }
+
+        #results-display .highlight-order {
+            color: #b294bb; 
+        }
+
+        #results-display .highlight-time {
+            color: #81a2be;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #555;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Algoritmo de Berkeley</h1>
+
+        <div class="panel" id="controls">
+            <h2>Controles dos Processos</h2>
+
+            <div class="process-card">
+                <h3>
+                    <span>Servidor (Mestre)</span>
+                    <button class="btn btn-random" onclick="setRandomTime('server-local')">Hora Aleatória</button>
+                </h3>
+                <div class="form-group">
+                    <label for="server-local">Hora Local (S):</label>
+                    <input type="time" id="server-local" step="1">
+                </div>
+            </div>
+
+            <div class="process-card">
+                <h3>
+                    <span>Cliente 1</span>
+                    <button class="btn btn-random" onclick="setRandomTime('client1-local'); setRandomTime('client1-send');">Horas Aleatórias</button>
+                </h3>
+                <div class="form-group">
+                    <label for="client1-local">Hora Local (C1):</label>
+                    <input type="time" id="client1-local" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="client1-send">Hora de Envio (C1):</label>
+                    <input type="time" id="client1-send" step="1">
+                </div>
+            </div>
+
+            <div class="process-card">
+                <h3>
+                    <span>Cliente 2</span>
+                    <button class="btn btn-random" onclick="setRandomTime('client2-local'); setRandomTime('client2-send');">Horas Aleatórias</button>
+                </h3>
+                <div class="form-group">
+                    <label for="client2-local">Hora Local (C2):</label>
+                    <input type="time" id="client2-local" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="client2-send">Hora de Envio (C2):</label>
+                    <input type="time" id="client2-send" step="1">
+                </div>
+            </div>
+
+            <div class="process-card">
+                <h3>
+                    <span>Cliente 3</span>
+                    <button class="btn btn-random" onclick="setRandomTime('client3-local'); setRandomTime('client3-send');">Horas Aleatórias</button>
+                </h3>
+                <div class="form-group">
+                    <label for="client3-local">Hora Local (C3):</label>
+                    <input type="time" id="client3-local" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="client3-send">Hora de Envio (C3):</label>
+                    <input type="time" id="client3-send" step="1">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="sync-button">Sincronizar</button>
+            <button class="btn btn-danger" id="reset-button" style="margin-top: 10px;">Resetar</button>
+        </div>
+
+        <div class="panel" id="server-log">
+            <h2>Painel do Servidor</h2>
+            <div id="results-display">
+                <p>Aguardando sincronização...</p>
+                <p>Por favor, preencha todos os campos de hora e clique em "Sincronizar".</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Funções Auxiliares de Tempo ---
+
+        /**
+         * Converte uma string 'HH:MM:SS' para milissegundos desde a meia-noite.
+         * @param {string} timeStr - A string de tempo.
+         * @returns {number} - O total de milissegundos.
+         */
+        function parseTime(timeStr) {
+            if (!timeStr) return NaN;
+            const parts = timeStr.split(':');
+            if (parts.length < 2) return NaN; // Precisa de pelo menos HH:MM
+            
+            const h = parseInt(parts[0], 10) || 0;
+            const m = parseInt(parts[1], 10) || 0;
+            const s = parseInt(parts[2], 10) || 0;
+            
+            return (h * 3600 + m * 60 + s) * 1000;
+        }
+
+        /**
+         * Converte milissegundos desde a meia-noite para uma string 'HH:MM:SS'.
+         * @param {number} ms - O total de milissegundos.
+         * @returns {string} - A string de tempo formatada.
+         */
+        function formatTime(ms) {
+            if (isNaN(ms)) return '??:??:??';
+            
+            const totalSeconds = Math.round(ms / 1000);
+            const h = Math.floor(totalSeconds / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+            
+            return [h, m, s].map(val => val.toString().padStart(2, '0')).join(':');
+        }
+
+        /**
+         * Formata um delta de tempo (ajuste) em uma string legível.
+         * @param {number} ms - O delta em milissegundos.
+         * @returns {string} - A string formatada (ex: "+5s (00:00:05)").
+         */
+        function formatDelta(ms) {
+            if (isNaN(ms)) return 'Inválido';
+            if (ms === 0) return '0s (Sem ajuste)';
+
+            const sign = ms > 0 ? '+' : '-';
+            const absMs = Math.abs(ms);
+            const totalSeconds = Math.round(absMs / 1000);
+            
+            return `${sign}${totalSeconds}s (${formatTime(absMs)})`;
+        }
+
+        /**
+         * Gera uma string de tempo aleatória no formato 'HH:MM:SS'.
+         * @returns {string} - A string de tempo aleatória.
+         */
+        function getRandomTime() {
+            const h = Math.floor(Math.random() * 24);
+            const m = Math.floor(Math.random() * 60);
+            const s = Math.floor(Math.random() * 60);
+            
+            return [h, m, s].map(val => val.toString().padStart(2, '0')).join(':');
+        }
+
+        /**
+         * Define um valor de tempo aleatório para um campo de input.
+         * @param {string} elementId - O ID do campo de input.
+         */
+        function setRandomTime(elementId) {
+            const input = document.getElementById(elementId);
+            if (input) {
+                input.value = getRandomTime();
+            }
+        }
+
+        // --- Lógica Principal da Sincronização ---
+
+        const syncButton = document.getElementById('sync-button');
+        const resetButton = document.getElementById('reset-button');
+        const resultsDisplay = document.getElementById('results-display');
+
+        syncButton.addEventListener('click', () => {
+            // 1. Coletar e validar todas as entradas
+            const timeInputs = {
+                serverLocal: document.getElementById('server-local').value,
+                client1Local: document.getElementById('client1-local').value,
+                client1Send: document.getElementById('client1-send').value,
+                client2Local: document.getElementById('client2-local').value,
+                client2Send: document.getElementById('client2-send').value,
+                client3Local: document.getElementById('client3-local').value,
+                client3Send: document.getElementById('client3-send').value,
+            };
+
+            for (const key in timeInputs) {
+                if (!timeInputs[key]) {
+                    alert(`Erro: O campo "${key}" está vazio. Por favor, preencha todos os campos.`);
+                    return;
+                }
+            }
+
+            // 2. Parsear tempos para milissegundos
+            const timesMs = {
+                serverLocal: parseTime(timeInputs.serverLocal),
+                client1Local: parseTime(timeInputs.client1Local),
+                client2Local: parseTime(timeInputs.client2Local),
+                client3Local: parseTime(timeInputs.client3Local),
+            };
+
+            const sendTimes = [
+                { id: 'Cliente 1', time: parseTime(timeInputs.client1Send), timeStr: timeInputs.client1Send },
+                { id: 'Cliente 2', time: parseTime(timeInputs.client2Send), timeStr: timeInputs.client2Send },
+                { id: 'Cliente 3', time: parseTime(timeInputs.client3Send), timeStr: timeInputs.client3Send },
+            ];
+            
+            // 3. Implementar Algoritmo de Berkeley
+            const allLocalTimes = Object.values(timesMs);
+            const sum = allLocalTimes.reduce((acc, t) => acc + t, 0);
+            const averageTimeMs = Math.round(sum / allLocalTimes.length);
+            const logicalClockStr = formatTime(averageTimeMs);
+
+            // 4. Calcular Ajustes 
+            const adjustments = {
+                server: formatDelta(averageTimeMs - timesMs.serverLocal),
+                client1: formatDelta(averageTimeMs - timesMs.client1Local),
+                client2: formatDelta(averageTimeMs - timesMs.client2Local),
+                client3: formatDelta(averageTimeMs - timesMs.client3Local),
+            };
+
+            // 5. Ordenar eventos (com base na Hora de Envio)
+            sendTimes.sort((a, b) => a.time - b.time);
+            const order = sendTimes.map(item => `${item.id} (às ${item.timeStr})`);
+
+            // 6. Exibir Resultados
+            resultsDisplay.innerHTML = `
+                <p class="highlight-time">Hora Local Servidor: ${timeInputs.serverLocal}</p>
+                <p class="highlight-time">Hora Local Cliente 1: ${timeInputs.client1Local}</p>
+                <p class="highlight-time">Hora Local Cliente 2: ${timeInputs.client2Local}</p>
+                <p class="highlight-time">Hora Local Cliente 3: ${timeInputs.client3Local}</p>
+                
+                <hr>
+                
+                <p class="highlight-avg"><strong>Clock Lógico (Hora Média): ${logicalClockStr}</strong></p>
+                
+                <hr>
+                
+                <p class="highlight-adjust">Ajuste do clock (S): ${adjustments.server}</p>
+                <p class="highlight-adjust">Ajuste do clock (C1): ${adjustments.client1}</p>
+                <p class="highlight-adjust">Ajuste do clock (C2): ${adjustments.client2}</p>
+                <p class="highlight-adjust">Ajuste do clock (C3): ${adjustments.client3}</p>
+                
+                <hr>
+                
+                <p><strong>Ordem de acesso ao recurso (pela Hora de Envio):</strong></p>
+                <p class="highlight-order">1º processo a enviar: ${order[0]}</p>
+                <p class="highlight-order">2º processo a enviar: ${order[1]}</p>
+                <p class="highlight-order">3º processo a enviar: ${order[2]}</p>
+            `;
+        });
+
+        // Event listener para o botão de Reset
+        resetButton.addEventListener('click', () => {
+            // Limpa todos os inputs
+            document.getElementById('server-local').value = '';
+            document.getElementById('client1-local').value = '';
+            document.getElementById('client1-send').value = '';
+            document.getElementById('client2-local').value = '';
+            document.getElementById('client2-send').value = '';
+            document.getElementById('client3-local').value = '';
+            document.getElementById('client3-send').value = '';
+
+            // Reseta o painel de resultados
+            resultsDisplay.innerHTML = `
+                <p>Aguardando sincronização...</p>
+                <p>Por favor, preencha todos os campos de hora e clique em "Sincronizar".</p>
+            `;
+        });
+
+        // Define horas aleatórias iniciais para facilitar o teste
+        setRandomTime('server-local');
+        setRandomTime('client1-local');
+        setRandomTime('client1-send');
+        setRandomTime('client2-local');
+        setRandomTime('client2-send');
+        setRandomTime('client3-local');
+        setRandomTime('client3-send');
+
+    </script>
+</body>
+</html>
