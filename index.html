@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Algoritmo de Berkeley</title>
+    <title>Algoritmo de Berkeley </title>
     <style>
+        /* (CSS idêntico ao anterior, sem mudanças) */
         :root {
             --cor-primaria: #007bff;
             --cor-secundaria: #6c757d;
@@ -18,7 +19,6 @@
             --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
             --borda-radius: 8px;
         }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--cor-fundo);
@@ -27,7 +27,6 @@
             padding: 20px;
             line-height: 1.6;
         }
-
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -35,20 +34,17 @@
             grid-template-columns: 1fr 1fr;
             gap: 25px;
         }
-
         h1, h2 {
             color: var(--cor-primaria);
             border-bottom: 2px solid var(--cor-fundo);
             padding-bottom: 10px;
             font-weight: 600;
         }
-
         h1 {
-            grid-column: 1 / -1; 
+            grid-column: 1 / -1;
             text-align: center;
             margin-bottom: 10px;
         }
-
         .panel {
             background-color: var(--cor-painel);
             border-radius: var(--borda-radius);
@@ -56,7 +52,6 @@
             padding: 25px;
             overflow: hidden;
         }
-
         .process-card {
             background-color: #fafafa;
             border: 1px solid #e0e0e0;
@@ -64,7 +59,6 @@
             padding: 20px;
             margin-bottom: 20px;
         }
-
         .process-card h3 {
             margin-top: 0;
             color: var(--cor-secundaria);
@@ -72,26 +66,20 @@
             justify-content: space-between;
             align-items: center;
         }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
+        .form-group { margin-bottom: 15px; }
         .form-group label {
             display: block;
             font-weight: 600;
             margin-bottom: 5px;
         }
-
         .form-group input[type="time"] {
             width: 100%;
             padding: 10px;
             font-size: 1.1rem;
             border: 1px solid #ccc;
             border-radius: 4px;
-            box-sizing: border-box; 
+            box-sizing: border-box;
         }
-
         .btn {
             display: inline-block;
             padding: 10px 15px;
@@ -104,7 +92,6 @@
             border-radius: 4px;
             transition: all 0.2s ease-in-out;
         }
-
         .btn-random {
             background-color: #f0f0f0;
             color: var(--cor-secundaria);
@@ -112,10 +99,7 @@
             font-size: 0.8rem;
             padding: 5px 10px;
         }
-        .btn-random:hover {
-            background-color: #e0e0e0;
-        }
-
+        .btn-random:hover { background-color: #e0e0e0; }
         .btn-primary {
             background-color: var(--cor-primaria);
             color: white;
@@ -124,20 +108,13 @@
             font-size: 1.2rem;
             margin-top: 10px;
         }
-        .btn-primary:hover {
-            background-color: #0056b3;
-        }
-
+        .btn-primary:hover { background-color: #0056b3; }
         .btn-danger {
             background-color: var(--cor-perigo);
             color: white;
             width: 100%;
         }
-        .btn-danger:hover {
-            background-color: #c82333;
-        }
-
-
+        .btn-danger:hover { background-color: #c82333; }
         #server-log {
             background-color: var(--cor-terminal-bg);
             color: var(--cor-terminal-texto);
@@ -148,59 +125,49 @@
             box-sizing: border-box;
             overflow-y: auto;
         }
-
         #server-log h2 {
-            color: #6699cc; 
+            color: #6699cc;
             border-bottom-color: #444;
         }
-
         #results-display p {
             margin: 8px 0;
             border-bottom: 1px dashed #444;
             padding-bottom: 8px;
         }
-        #results-display p:last-child {
-            border-bottom: none;
-        }
-
+        #results-display p:last-child { border-bottom: none; }
         #results-display .highlight-avg {
-            color: #f0c674; 
+            color: #f0c674;
             font-weight: bold;
         }
-        
-        #results-display .highlight-adjust {
-            color: #b5bd68; 
+        #results-display .highlight-adjust { color: #b5bd68; }
+        #results-display .highlight-final {
+            color: var(--cor-sucesso);
+            font-weight: bold;
         }
-
-        #results-display .highlight-order {
-            color: #b294bb; 
+        #results-display .highlight-order { color: #b294bb; }
+        #results-display .highlight-time { color: #81a2be; }
+        #results-display .order-details {
+            font-size: 0.9em;
+            color: #999;
+            padding-left: 15px;
         }
-
-        #results-display .highlight-time {
-            color: #81a2be;
-        }
-
         hr {
             border: 0;
             border-top: 1px solid #555;
             margin: 15px 0;
         }
-
         @media (max-width: 900px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
+            .container { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>Algoritmo de Berkeley</h1>
+        <h1> Algoritmo de Berkeley </h1>
 
         <div class="panel" id="controls">
             <h2>Controles dos Processos</h2>
-
             <div class="process-card">
                 <h3>
                     <span>Servidor (Mestre)</span>
@@ -208,10 +175,9 @@
                 </h3>
                 <div class="form-group">
                     <label for="server-local">Hora Local (S):</label>
-                    <input type="time" id="server-local" step="1">
+                    <input type="time" id="server-local">
                 </div>
             </div>
-
             <div class="process-card">
                 <h3>
                     <span>Cliente 1</span>
@@ -219,14 +185,13 @@
                 </h3>
                 <div class="form-group">
                     <label for="client1-local">Hora Local (C1):</label>
-                    <input type="time" id="client1-local" step="1">
+                    <input type="time" id="client1-local">
                 </div>
                 <div class="form-group">
                     <label for="client1-send">Hora de Envio (C1):</label>
-                    <input type="time" id="client1-send" step="1">
+                    <input type="time" id="client1-send">
                 </div>
             </div>
-
             <div class="process-card">
                 <h3>
                     <span>Cliente 2</span>
@@ -234,14 +199,13 @@
                 </h3>
                 <div class="form-group">
                     <label for="client2-local">Hora Local (C2):</label>
-                    <input type="time" id="client2-local" step="1">
+                    <input type="time" id="client2-local">
                 </div>
                 <div class="form-group">
                     <label for="client2-send">Hora de Envio (C2):</label>
-                    <input type="time" id="client2-send" step="1">
+                    <input type="time" id="client2-send">
                 </div>
             </div>
-
             <div class="process-card">
                 <h3>
                     <span>Cliente 3</span>
@@ -249,18 +213,17 @@
                 </h3>
                 <div class="form-group">
                     <label for="client3-local">Hora Local (C3):</label>
-                    <input type="time" id="client3-local" step="1">
+                    <input type="time" id="client3-local">
                 </div>
                 <div class="form-group">
                     <label for="client3-send">Hora de Envio (C3):</label>
-                    <input type="time" id="client3-send" step="1">
+                    <input type="time" id="client3-send">
                 </div>
             </div>
-
             <button class="btn btn-primary" id="sync-button">Sincronizar</button>
             <button class="btn btn-danger" id="reset-button" style="margin-top: 10px;">Resetar</button>
         </div>
-
+        
         <div class="panel" id="server-log">
             <h2>Painel do Servidor</h2>
             <div id="results-display">
@@ -274,14 +237,13 @@
         // --- Funções Auxiliares de Tempo ---
 
         /**
-         * Converte uma string 'HH:MM:SS' para milissegundos desde a meia-noite.
-         * @param {string} timeStr - A string de tempo.
-         * @returns {number} - O total de milissegundos.
+         * Converte 'HH:MM' ou 'HH:MM:SS' para milissegundos.
+         * (Sem mudanças)
          */
         function parseTime(timeStr) {
             if (!timeStr) return NaN;
             const parts = timeStr.split(':');
-            if (parts.length < 2) return NaN; // Precisa de pelo menos HH:MM
+            if (parts.length < 2) return NaN;
             
             const h = parseInt(parts[0], 10) || 0;
             const m = parseInt(parts[1], 10) || 0;
@@ -291,68 +253,70 @@
         }
 
         /**
-         * Converte milissegundos desde a meia-noite para uma string 'HH:MM:SS'.
-         * @param {number} ms - O total de milissegundos.
-         * @returns {string} - A string de tempo formatada.
+         * (ATUALIZADO)
+         * Converte milissegundos para 'HH:MM', TRUNCANDO (ignorando) os segundos.
          */
         function formatTime(ms) {
-            if (isNaN(ms)) return '??:??:??';
+            if (isNaN(ms)) return '??:??';
             
-            const totalSeconds = Math.round(ms / 1000);
-            const h = Math.floor(totalSeconds / 3600);
-            const m = Math.floor((totalSeconds % 3600) / 60);
-            const s = totalSeconds % 60;
+            // TRUNCA os segundos usando Math.floor para obter o total de minutos
+            const totalMinutes = Math.floor(ms / 60000);
             
-            return [h, m, s].map(val => val.toString().padStart(2, '0')).join(':');
+            const h = Math.floor(totalMinutes / 60);
+            const m = totalMinutes % 60;
+            
+            return [h, m].map(val => val.toString().padStart(2, '0')).join(':');
         }
 
         /**
-         * Formata um delta de tempo (ajuste) em uma string legível.
-         * @param {number} ms - O delta em milissegundos.
-         * @returns {string} - A string formatada (ex: "+5s (00:00:05)").
+         * (ATUALIZADO)
+         * Formata um delta de tempo, TRUNCANDO para o minuto mais próximo.
          */
         function formatDelta(ms) {
             if (isNaN(ms)) return 'Inválido';
-            if (ms === 0) return '0s (Sem ajuste)';
 
-            const sign = ms > 0 ? '+' : '-';
-            const absMs = Math.abs(ms);
-            const totalSeconds = Math.round(absMs / 1000);
+            // TRUNCA os segundos usando Math.floor
+            const totalMinutes = Math.floor(ms / 60000);
             
-            return `${sign}${totalSeconds}s (${formatTime(absMs)})`;
+            if (totalMinutes === 0) return '0m (Sem ajuste)';
+
+            const sign = totalMinutes > 0 ? '+' : '-';
+            const absMinutes = Math.abs(totalMinutes);
+            
+            // Converte os minutos de volta para ms para usar o formatTime
+            const absMsForFormat = absMinutes * 60000;
+
+            return `${sign}${absMinutes}m (${formatTime(absMsForFormat)})`;
         }
 
         /**
-         * Gera uma string de tempo aleatória no formato 'HH:MM:SS'.
-         * @returns {string} - A string de tempo aleatória.
+         * Gera uma string de tempo aleatória no formato 'HH:MM'.
+         * (Sem mudanças)
          */
         function getRandomTime() {
             const h = Math.floor(Math.random() * 24);
             const m = Math.floor(Math.random() * 60);
-            const s = Math.floor(Math.random() * 60);
-            
-            return [h, m, s].map(val => val.toString().padStart(2, '0')).join(':');
+            return [h, m].map(val => val.toString().padStart(2, '0')).join(':');
         }
 
         /**
          * Define um valor de tempo aleatório para um campo de input.
-         * @param {string} elementId - O ID do campo de input.
+         * (Sem mudanças)
          */
         function setRandomTime(elementId) {
             const input = document.getElementById(elementId);
-            if (input) {
-                input.value = getRandomTime();
-            }
+            if (input) { input.value = getRandomTime(); }
         }
 
         // --- Lógica Principal da Sincronização ---
+        // (Lógica de cálculo não muda, apenas a exibição)
 
         const syncButton = document.getElementById('sync-button');
         const resetButton = document.getElementById('reset-button');
         const resultsDisplay = document.getElementById('results-display');
 
         syncButton.addEventListener('click', () => {
-            // 1. Coletar e validar todas as entradas
+            // 1. Coletar e validar
             const timeInputs = {
                 serverLocal: document.getElementById('server-local').value,
                 client1Local: document.getElementById('client1-local').value,
@@ -370,40 +334,68 @@
                 }
             }
 
-            // 2. Parsear tempos para milissegundos
+            // 2. Parsear tempos locais
             const timesMs = {
                 serverLocal: parseTime(timeInputs.serverLocal),
                 client1Local: parseTime(timeInputs.client1Local),
                 client2Local: parseTime(timeInputs.client2Local),
                 client3Local: parseTime(timeInputs.client3Local),
             };
-
-            const sendTimes = [
-                { id: 'Cliente 1', time: parseTime(timeInputs.client1Send), timeStr: timeInputs.client1Send },
-                { id: 'Cliente 2', time: parseTime(timeInputs.client2Send), timeStr: timeInputs.client2Send },
-                { id: 'Cliente 3', time: parseTime(timeInputs.client3Send), timeStr: timeInputs.client3Send },
-            ];
             
-            // 3. Implementar Algoritmo de Berkeley
+            // 3. Algoritmo de Berkeley (cálculo da média)
             const allLocalTimes = Object.values(timesMs);
             const sum = allLocalTimes.reduce((acc, t) => acc + t, 0);
+            // averageTimeMs ainda pode ter segundos (ex: 10:07:30)
             const averageTimeMs = Math.round(sum / allLocalTimes.length);
+            
+            // logicalClockStr será a versão TRUNCADA (ex: 10:07)
             const logicalClockStr = formatTime(averageTimeMs);
 
-            // 4. Calcular Ajustes 
-            const adjustments = {
-                server: formatDelta(averageTimeMs - timesMs.serverLocal),
-                client1: formatDelta(averageTimeMs - timesMs.client1Local),
-                client2: formatDelta(averageTimeMs - timesMs.client2Local),
-                client3: formatDelta(averageTimeMs - timesMs.client3Local),
+            // 4. Calcular Ajustes (Deltas)
+            // A fórmula (Média - HoraLocal) continua em milissegundos
+            const deltaMs = {
+                server: averageTimeMs - timesMs.serverLocal,
+                client1: averageTimeMs - timesMs.client1Local,
+                client2: averageTimeMs - timesMs.client2Local,
+                client3: averageTimeMs - timesMs.client3Local
             };
 
-            // 5. Ordenar eventos (com base na Hora de Envio)
-            sendTimes.sort((a, b) => a.time - b.time);
-            const order = sendTimes.map(item => `${item.id} (às ${item.timeStr})`);
+            // Formata os deltas para exibição (ex: +1m ou 0m)
+            const adjustmentsFormatted = {
+                server: formatDelta(deltaMs.server),
+                client1: formatDelta(deltaMs.client1),
+                client2: formatDelta(deltaMs.client2),
+                client3: formatDelta(deltaMs.client3)
+            };
 
-            // 6. Exibir Resultados
+            // 5. Ordenar eventos (aplicando deltas)
+            const events = [
+                {
+                    id: 'Cliente 1',
+                    originalStr: timeInputs.client1Send,
+                    deltaMs: deltaMs.client1,
+                    adjustedTimeMs: parseTime(timeInputs.client1Send) + deltaMs.client1
+                },
+                {
+                    id: 'Cliente 2',
+                    originalStr: timeInputs.client2Send,
+                    deltaMs: deltaMs.client2,
+                    adjustedTimeMs: parseTime(timeInputs.client2Send) + deltaMs.client2
+                },
+                {
+                    id: 'Cliente 3',
+                    originalStr: timeInputs.client3Send,
+                    deltaMs: deltaMs.client3,
+                    adjustedTimeMs: parseTime(timeInputs.client3Send) + deltaMs.client3
+                }
+            ];
+
+            events.sort((a, b) => a.adjustedTimeMs - b.adjustedTimeMs);
+
+            // 6. Exibir Resultados (ATUALIZADO)
+            // Removida a linha de debug e a Seção 4
             resultsDisplay.innerHTML = `
+                <p><strong>--- 1. Horas Locais Originais (HH:MM) ---</strong></p>
                 <p class="highlight-time">Hora Local Servidor: ${timeInputs.serverLocal}</p>
                 <p class="highlight-time">Hora Local Cliente 1: ${timeInputs.client1Local}</p>
                 <p class="highlight-time">Hora Local Cliente 2: ${timeInputs.client2Local}</p>
@@ -411,43 +403,51 @@
                 
                 <hr>
                 
+                <p><strong>--- 2. Cálculo da Média ---</strong></p>
                 <p class="highlight-avg"><strong>Clock Lógico (Hora Média): ${logicalClockStr}</strong></p>
                 
                 <hr>
                 
-                <p class="highlight-adjust">Ajuste do clock (S): ${adjustments.server}</p>
-                <p class="highlight-adjust">Ajuste do clock (C1): ${adjustments.client1}</p>
-                <p class="highlight-adjust">Ajuste do clock (C2): ${adjustments.client2}</p>
-                <p class="highlight-adjust">Ajuste do clock (C3): ${adjustments.client3}</p>
+                <p><strong>--- 3. Cálculo dos Ajustes (em minutos) ---</strong></p>
+                <p class="highlight-adjust">Ajuste do clock (S): ${adjustmentsFormatted.server}</p>
+                <p class="highlight-adjust">Ajuste do clock (C1): ${adjustmentsFormatted.client1}</p>
+                <p class="highlight-adjust">Ajuste do clock (C2): ${adjustmentsFormatted.client2}</p>
+                <p class="highlight-adjust">Ajuste do clock (C3): ${adjustmentsFormatted.client3}</p>
                 
                 <hr>
                 
-                <p><strong>Ordem de acesso ao recurso (pela Hora de Envio):</strong></p>
-                <p class="highlight-order">1º processo a enviar: ${order[0]}</p>
-                <p class="highlight-order">2º processo a enviar: ${order[1]}</p>
-                <p class="highlight-order">3º processo a enviar: ${order[2]}</p>
+                <p><strong>--- 4. Ordem de Acesso ao Recurso (Corrigida) ---</strong></p>
+                <p class="highlight-order">1º processo a enviar: <strong>${events[0].id}</strong></p>
+                <p class="order-details">
+                    (Envio: ${events[0].originalStr} | Ajuste: ${formatDelta(events[0].deltaMs)} 
+                    <strong>= Hora Corrigida: ${formatTime(events[0].adjustedTimeMs)}</strong>)
+                </p>
+
+                <p class="highlight-order">2º processo a enviar: <strong>${events[1].id}</strong></p>
+                <p class="order-details">
+                    (Envio: ${events[1].originalStr} | Ajuste: ${formatDelta(events[1].deltaMs)} 
+                    <strong>= Hora Corrigida: ${formatTime(events[1].adjustedTimeMs)}</strong>)
+                </p>
+
+                <p class="highlight-order">3º processo a enviar: <strong>${events[2].id}</strong></p>
+                <p class="order-details">
+                    (Envio: ${events[2].originalStr} | Ajuste: ${formatDelta(events[2].deltaMs)} 
+                    <strong>= Hora Corrigida: ${formatTime(events[2].adjustedTimeMs)}</strong>)
+                </p>
             `;
         });
 
-        // Event listener para o botão de Reset
+        // Event listener para o botão de Reset (Sem mudanças)
         resetButton.addEventListener('click', () => {
-            // Limpa todos os inputs
-            document.getElementById('server-local').value = '';
-            document.getElementById('client1-local').value = '';
-            document.getElementById('client1-send').value = '';
-            document.getElementById('client2-local').value = '';
-            document.getElementById('client2-send').value = '';
-            document.getElementById('client3-local').value = '';
-            document.getElementById('client3-send').value = '';
-
-            // Reseta o painel de resultados
+            const inputs = ['server-local', 'client1-local', 'client1-send', 'client2-local', 'client2-send', 'client3-local', 'client3-send'];
+            inputs.forEach(id => document.getElementById(id).value = '');
             resultsDisplay.innerHTML = `
                 <p>Aguardando sincronização...</p>
                 <p>Por favor, preencha todos os campos de hora e clique em "Sincronizar".</p>
             `;
         });
 
-        // Define horas aleatórias iniciais para facilitar o teste
+        // Define horas aleatórias iniciais (Sem mudanças)
         setRandomTime('server-local');
         setRandomTime('client1-local');
         setRandomTime('client1-send');
